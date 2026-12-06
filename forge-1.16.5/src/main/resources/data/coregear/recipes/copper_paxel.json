@@ -1,0 +1,29 @@
+﻿{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "PAS",
+                    " M ",
+                    " K "
+                ],
+    "key":  {
+                "P":  {
+                          "item":  "minecraft:stone_pickaxe"
+                      },
+                "A":  {
+                          "item":  "minecraft:stone_axe"
+                      },
+                "S":  {
+                          "item":  "minecraft:stone_shovel"
+                      },
+                "M":  {
+                          "item":  "minecraft:gold_ingot"
+                      },
+                "K":  {
+                          "item":  "minecraft:stick"
+                      }
+            },
+    "result":  {
+                   "item":  "coregear:copper_paxel",
+                   "count":  1
+               }
+}

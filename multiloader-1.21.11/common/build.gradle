@@ -1,0 +1,12 @@
+plugins {
+    id 'net.neoforged.moddev' version "${moddev_version}"
+}
+base {
+    archivesName = "coregear-common-1.21.11"
+}
+neoForge {
+    neoFormVersion = project.neoform_version
+}
+dependencies {
+    compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
+}

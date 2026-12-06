@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_author}"],
+  "license": "${mod_license}",
+  "icon": "assets/coregear/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.coregear.CoreGearFabric"],
+    "client": ["com.coregear.CoreGearFabricClient"]
+  },
+  "mixins": ["coregear.fabric.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,23 @@
+﻿{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "BMB",
+                    " S ",
+                    " S "
+                ],
+    "key":  {
+                "B":  {
+                          "item":  "minecraft:emerald_block"
+                      },
+                "M":  {
+                          "item":  "minecraft:emerald"
+                      },
+                "S":  {
+                          "item":  "minecraft:stick"
+                      }
+            },
+    "result":  {
+                   "item":  "coregear:emerald_hammer",
+                   "count":  1
+               }
+}

@@ -1,0 +1,6 @@
+{
+    "model":  {
+                  "model":  "coregear:item/copper_paxel",
+                  "type":  "minecraft:model"
+              }
+}

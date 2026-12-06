@@ -1,0 +1,18 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "misc",
+    "pattern":  [
+                    "ATA",
+                    "ASA",
+                    "AAA"
+                ],
+    "key":  {
+                "A":  "minecraft:diamond",
+                "T":  "coregear:socket_smithing_template",
+                "S":  "minecraft:cobbled_deepslate"
+            },
+    "result":  {
+                   "id":  "coregear:socket_smithing_template",
+                   "count":  2
+               }
+}

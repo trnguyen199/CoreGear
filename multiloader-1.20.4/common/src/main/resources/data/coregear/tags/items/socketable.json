@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:swords",
+    "#minecraft:axes",
+    "#minecraft:pickaxes",
+    "#minecraft:shovels",
+    "#minecraft:hoes",
+    "coregear:flame_sword",
+    "coregear:gravity_hammer",
+    "coregear:amethyst_scythe",
+    "coregear:copper_paxel",
+    "coregear:emerald_paxel",
+    "coregear:amethyst_paxel",
+    "coregear:copper_hammer",
+    "coregear:emerald_hammer",
+    "coregear:amethyst_hammer"
+  ]
+}

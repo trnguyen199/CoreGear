@@ -1,0 +1,6 @@
+{
+    "model":  {
+                  "model":  "coregear:item/reach_core",
+                  "type":  "minecraft:model"
+              }
+}

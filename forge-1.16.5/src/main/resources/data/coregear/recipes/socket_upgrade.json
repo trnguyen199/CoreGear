@@ -1,0 +1,9 @@
+﻿{
+    "addition":  {
+                     "tag":  "coregear:upgrade_cores"
+                 },
+    "type":  "coregear:socket_upgrade",
+    "base":  {
+                 "tag":  "coregear:socketable"
+             }
+}

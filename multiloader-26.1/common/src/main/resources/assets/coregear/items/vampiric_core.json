@@ -1,0 +1,6 @@
+{
+    "model":  {
+                  "model":  "coregear:item/vampiric_core",
+                  "type":  "minecraft:model"
+              }
+}

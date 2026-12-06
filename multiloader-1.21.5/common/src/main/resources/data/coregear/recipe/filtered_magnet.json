@@ -1,0 +1,18 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "misc",
+    "pattern":  [
+                    "R L",
+                    "I I",
+                    "III"
+                ],
+    "key":  {
+                "R":  "minecraft:redstone",
+                "L":  "minecraft:lapis_lazuli",
+                "I":  "minecraft:iron_ingot"
+            },
+    "result":  {
+                   "id":  "coregear:filtered_magnet",
+                   "count":  1
+               }
+}

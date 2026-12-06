@@ -1,0 +1,87 @@
+package com.coregear.item;
+
+import com.coregear.config.CoreGearConfig;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
+import java.util.function.Consumer;
+
+public class GravityHammerItem extends Item {
+    public GravityHammerItem(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+        super.postHurtEnemy(stack, target, attacker);
+        if (!(attacker.level() instanceof ServerLevel sw) || !isCriticalHit(attacker)) {
+            return;
+        }
+        CoreGearConfig cfg = CoreGearConfig.get();
+        double radius = cfg.gravityHammerShockwaveRadius;
+        AABB box = target.getBoundingBox().inflate(radius);
+
+        List<LivingEntity> nearby = sw.getEntitiesOfClass(
+                LivingEntity.class,
+                box,
+                entity -> entity.isAlive()
+                        && entity != attacker
+                        && !(entity instanceof TamableAnimal tame && tame.isTame() && tame.getOwner() == attacker)
+                        && !(entity instanceof Player p && attacker instanceof Player ap && !ap.canHarmPlayer(p))
+        );
+
+        Vec3 center = target.position();
+        for (LivingEntity entity : nearby) {
+            Vec3 push = entity.position().subtract(center);
+            double horizLen = Math.hypot(push.x, push.z);
+            double dx = horizLen > 0.05 ? (push.x / horizLen) * 0.45 : 0.0;
+            double dz = horizLen > 0.05 ? (push.z / horizLen) * 0.45 : 0.0;
+            entity.push(dx, cfg.gravityHammerLaunchVelocity, dz);
+            entity.hurtMarked = true;
+            if (entity != target && cfg.gravityHammerShockwaveDamage > 0.0f) {
+                entity.hurtServer(sw, sw.damageSources().mobAttack(attacker), cfg.gravityHammerShockwaveDamage);
+            }
+        }
+
+        sw.sendParticles(ParticleTypes.CLOUD, target.getX(), target.getY() + 0.3, target.getZ(),
+                24, radius * 0.45, 0.25, radius * 0.45, 0.08);
+        sw.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY(0.5), target.getZ(),
+                18, radius * 0.4, 0.5, radius * 0.4, 0.12);
+        float pitch = 0.85f + sw.getRandom().nextFloat() * 0.25f;
+        sw.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.MACE_SMASH_GROUND, SoundSource.PLAYERS, 0.9f, pitch);
+    }
+
+    private static boolean isCriticalHit(LivingEntity attacker) {
+        return attacker.fallDistance > 0.0f
+                && !attacker.onGround()
+                && !attacker.onClimbable()
+                && !attacker.isInWater()
+                && !attacker.hasEffect(MobEffects.BLINDNESS)
+                && !attacker.isPassenger()
+                && !attacker.isSprinting();
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, display, tooltip, flag);
+        tooltip.accept(Component.translatable("tooltip.coregear.gravity_hammer.1").withStyle(ChatFormatting.AQUA));
+        tooltip.accept(Component.translatable("tooltip.coregear.gravity_hammer.2").withStyle(ChatFormatting.GRAY));
+    }
+}
+

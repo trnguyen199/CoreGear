@@ -1,0 +1,10 @@
+﻿{
+    "replace":  false,
+    "values":  [
+                   "coregear:speed_core",
+                   "coregear:power_core",
+                   "coregear:vampiric_core",
+                   "coregear:smelting_core",
+                   "coregear:reach_core"
+               ]
+}

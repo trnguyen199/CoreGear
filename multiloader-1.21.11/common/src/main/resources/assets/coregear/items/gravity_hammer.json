@@ -1,0 +1,6 @@
+{
+    "model":  {
+                  "model":  "coregear:item/gravity_hammer",
+                  "type":  "minecraft:model"
+              }
+}

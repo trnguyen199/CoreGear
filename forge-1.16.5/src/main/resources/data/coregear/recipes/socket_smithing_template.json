@@ -1,0 +1,23 @@
+﻿{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "ADA",
+                    "ASA",
+                    "AAA"
+                ],
+    "key":  {
+                "A":  {
+                          "item":  "minecraft:quartz"
+                      },
+                "D":  {
+                          "item":  "minecraft:diamond"
+                      },
+                "S":  {
+                          "item":  "minecraft:cobblestone"
+                      }
+            },
+    "result":  {
+                   "item":  "coregear:socket_smithing_template",
+                   "count":  1
+               }
+}

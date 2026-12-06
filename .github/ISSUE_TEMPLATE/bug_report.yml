@@ -1,0 +1,78 @@
+name: Bug Report
+description: Report a bug or crash in CoreGear
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cảm ơn bạn đã báo lỗi cho **CoreGear**! Vui lòng điền đầy đủ thông tin bên dưới để tác giả có thể tái hiện và sửa lỗi nhanh nhất.
+
+  - type: input
+    id: minecraft_version
+    attributes:
+      label: Minecraft Version
+      description: Phiên bản Minecraft bạn đang sử dụng.
+      placeholder: "Ví dụ: 1.21.1"
+    validations:
+      required: true
+
+  - type: input
+    id: mod_version
+    attributes:
+      label: CoreGear Version
+      description: Phiên bản mod CoreGear bạn đang cài đặt.
+      placeholder: "Ví dụ: 1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mod_loader
+    attributes:
+      label: Mod Loader
+      description: Chọn Mod Loader bạn đang sử dụng.
+      options:
+        - Fabric
+        - Forge
+        - NeoForge
+    validations:
+      required: true
+
+  - type: input
+    id: loader_version
+    attributes:
+      label: Loader & API Version
+      description: Phiên bản Mod Loader và Fabric API (nếu dùng Fabric).
+      placeholder: "Ví dụ: Fabric Loader 0.16.10, Fabric API 0.105.0+1.21.1"
+    validations:
+      required: false
+
+  - type: textarea
+    id: mod_list
+    attributes:
+      label: Installed Mods (Danh sách mod cài chung)
+      description: Liệt kê các mod quan trọng khác đang cài cùng (đặc biệt là mod liên quan đến vũ khí, công cụ, tối ưu hoặc config).
+      placeholder: "Ví dụ: Cloth Config, Mod Menu, Sodium, JEI..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description & Steps to Reproduce (Mô tả lỗi & Cách tái hiện)
+      description: Mô tả rõ điều gì đã xảy ra, bạn mong đợi điều gì, và các bước để tái hiện lỗi.
+      placeholder: |
+        1. Trang bị bộ giáp / cầm vật phẩm ...
+        2. Thực hiện thao tác ...
+        3. Lỗi xảy ra: ...
+    validations:
+      required: true
+
+  - type: input
+    id: crash_log
+    attributes:
+      label: Crash Log / Latest Log Link
+      description: Vui lòng tải file `latest.log` hoặc `crash-report` lên [mclo.gs](https://mclo.gs/) hoặc [Pastebin](https://pastebin.com/) rồi dán đường dẫn vào đây (không dán toàn bộ log dài trực tiếp).
+      placeholder: "https://mclo.gs/xxxxxxx"
+    validations:
+      required: false

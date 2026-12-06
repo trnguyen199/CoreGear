@@ -1,0 +1,20 @@
+﻿{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    " R ",
+                    "RDR",
+                    " R "
+                ],
+    "key":  {
+                "R":  {
+                          "item":  "minecraft:sugar"
+                      },
+                "D":  {
+                          "item":  "minecraft:quartz"
+                      }
+            },
+    "result":  {
+                   "item":  "coregear:speed_core",
+                   "count":  1
+               }
+}

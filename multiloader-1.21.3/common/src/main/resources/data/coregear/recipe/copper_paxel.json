@@ -1,0 +1,20 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "equipment",
+    "pattern":  [
+                    "PAS",
+                    " M ",
+                    " K "
+                ],
+    "key":  {
+                "P":  "minecraft:stone_pickaxe",
+                "A":  "minecraft:stone_axe",
+                "S":  "minecraft:stone_shovel",
+                "M":  "minecraft:copper_ingot",
+                "K":  "minecraft:stick"
+            },
+    "result":  {
+                   "id":  "coregear:copper_paxel",
+                   "count":  1
+               }
+}

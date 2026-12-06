@@ -1,0 +1,36 @@
+name: Feature Request
+description: Suggest a new feature, item, armor set, or improvement for CoreGear
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bạn có ý tưởng mới cho **CoreGear**? Hãy chia sẻ chi tiết bên dưới!
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary (Tóm tắt tính năng)
+      description: Mô tả ngắn gọn và rõ ràng tính năng bạn muốn đề xuất.
+      placeholder: "Ví dụ: Thêm một loại Upgrade Core mới cho Smithing Table giúp..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Problem / Motivation (Lý do đề xuất)
+      description: Tính năng này giải quyết vấn đề gì hoặc cải thiện trải nghiệm chơi ra sao?
+      placeholder: "Ví dụ: Khi đi đào ở Nether, người chơi cần..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Suggested Design / Balance Details (Gợi ý thiết kế & cân bằng)
+      description: Công thức chế tạo, chỉ số, hiệu ứng hoặc tùy chọn config đề xuất (nếu có).
+      placeholder: "Ví dụ: Công thức dùng ..., có thể bật/tắt trong config/coregear.json"
+    validations:
+      required: false

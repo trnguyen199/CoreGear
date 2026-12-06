@@ -1,0 +1,17 @@
+﻿{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "M M",
+                    "MMM",
+                    "MMM"
+                ],
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:gold_ingot"
+                      }
+            },
+    "result":  {
+                   "item":  "coregear:copper_chestplate",
+                   "count":  1
+               }
+}

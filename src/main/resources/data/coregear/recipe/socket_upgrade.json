@@ -1,0 +1,12 @@
+{
+  "type": "coregear:socket_upgrade",
+  "template": {
+    "item": "coregear:socket_smithing_template"
+  },
+  "base": {
+    "tag": "coregear:socketable"
+  },
+  "addition": {
+    "tag": "coregear:upgrade_cores"
+  }
+}

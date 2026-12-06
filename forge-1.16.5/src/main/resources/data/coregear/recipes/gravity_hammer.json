@@ -1,0 +1,23 @@
+﻿{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "EIE",
+                    "ISI",
+                    " S "
+                ],
+    "key":  {
+                "E":  {
+                          "item":  "minecraft:ender_pearl"
+                      },
+                "I":  {
+                          "item":  "minecraft:iron_block"
+                      },
+                "S":  {
+                          "item":  "minecraft:stick"
+                      }
+            },
+    "result":  {
+                   "item":  "coregear:gravity_hammer",
+                   "count":  1
+               }
+}

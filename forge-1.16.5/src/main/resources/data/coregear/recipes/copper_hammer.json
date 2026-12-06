@@ -1,0 +1,23 @@
+﻿{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "BMB",
+                    " S ",
+                    " S "
+                ],
+    "key":  {
+                "B":  {
+                          "item":  "minecraft:gold_block"
+                      },
+                "M":  {
+                          "item":  "minecraft:gold_ingot"
+                      },
+                "S":  {
+                          "item":  "minecraft:stick"
+                      }
+            },
+    "result":  {
+                   "item":  "coregear:copper_hammer",
+                   "count":  1
+               }
+}

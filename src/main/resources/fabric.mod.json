@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "coregear",
+  "version": "${version}",
+  "name": "CoreGear",
+  "description": "Playstyle-driven armor sets, oversized special weapons, Paxels, Smart 3x3 Hammers, Filtered Magnet, and Smithing Table Socket Upgrades for Fabric 1.21.1.",
+  "authors": [
+    "CoreGear"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/coregear/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.coregear.CoreGearMod"
+    ],
+    "client": [
+      "com.coregear.CoreGearClient"
+    ],
+    "modmenu": [
+      "com.coregear.compat.CoreGearModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "coregear.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "cloth-config": "*",
+    "modmenu": "*"
+  }
+}

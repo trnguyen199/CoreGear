@@ -1,0 +1,29 @@
+﻿{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "PAS",
+                    " M ",
+                    " K "
+                ],
+    "key":  {
+                "P":  {
+                          "item":  "minecraft:iron_pickaxe"
+                      },
+                "A":  {
+                          "item":  "minecraft:iron_axe"
+                      },
+                "S":  {
+                          "item":  "minecraft:iron_shovel"
+                      },
+                "M":  {
+                          "item":  "minecraft:quartz"
+                      },
+                "K":  {
+                          "item":  "minecraft:stick"
+                      }
+            },
+    "result":  {
+                   "item":  "coregear:amethyst_paxel",
+                   "count":  1
+               }
+}

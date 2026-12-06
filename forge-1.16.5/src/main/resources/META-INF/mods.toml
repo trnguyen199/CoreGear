@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="MIT"
+
+[[mods]]
+modId="coregear"
+version="${version}"
+displayName="CoreGear"
+authors="CoreGear"
+description='''Playstyle-driven armor sets, special effect weapons, 3-in-1 Paxels, Smart 3x3 Hammers, Filtered Magnet, and Smithing Socket Upgrades.'''
+
+[[dependencies.coregear]]
+    modId="forge"
+    mandatory=true
+    versionRange="[36.2,37)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.coregear]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.16.5,1.16.6)"
+    ordering="NONE"
+    side="BOTH"

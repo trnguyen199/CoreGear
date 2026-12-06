@@ -1,0 +1,18 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "equipment",
+    "pattern":  [
+                    " B ",
+                    "BFB",
+                    " S "
+                ],
+    "key":  {
+                "B":  "minecraft:blaze_rod",
+                "F":  "minecraft:fire_charge",
+                "S":  "minecraft:diamond_sword"
+            },
+    "result":  {
+                   "id":  "coregear:flame_sword",
+                   "count":  1
+               }
+}

@@ -1,0 +1,17 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "category":  "misc",
+    "pattern":  [
+                    " E ",
+                    "EAE",
+                    " E "
+                ],
+    "key":  {
+                "E":  "minecraft:ender_pearl",
+                "A":  "minecraft:emerald"
+            },
+    "result":  {
+                   "id":  "coregear:reach_core",
+                   "count":  1
+               }
+}

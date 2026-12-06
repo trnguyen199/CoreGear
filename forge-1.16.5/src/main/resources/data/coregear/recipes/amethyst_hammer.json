@@ -1,0 +1,23 @@
+﻿{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "BMB",
+                    " S ",
+                    " S "
+                ],
+    "key":  {
+                "B":  {
+                          "item":  "minecraft:quartz_block"
+                      },
+                "M":  {
+                          "item":  "minecraft:quartz"
+                      },
+                "S":  {
+                          "item":  "minecraft:stick"
+                      }
+            },
+    "result":  {
+                   "item":  "coregear:amethyst_hammer",
+                   "count":  1
+               }
+}

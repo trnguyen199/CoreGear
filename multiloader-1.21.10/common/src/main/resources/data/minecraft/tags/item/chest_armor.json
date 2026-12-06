@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "coregear:copper_chestplate",
+    "coregear:emerald_chestplate",
+    "coregear:amethyst_chestplate"
+  ]
+}

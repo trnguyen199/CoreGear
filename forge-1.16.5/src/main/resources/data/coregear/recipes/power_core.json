@@ -1,0 +1,20 @@
+﻿{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    " Q ",
+                    "QBQ",
+                    " Q "
+                ],
+    "key":  {
+                "Q":  {
+                          "item":  "minecraft:quartz"
+                      },
+                "B":  {
+                          "item":  "minecraft:diamond"
+                      }
+            },
+    "result":  {
+                   "item":  "coregear:power_core",
+                   "count":  1
+               }
+}

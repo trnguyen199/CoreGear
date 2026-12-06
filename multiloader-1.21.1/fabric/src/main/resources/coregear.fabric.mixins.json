@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.coregear.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockDropMixin",
+    "EntityMixin",
+    "LivingEntityMixin"
+  ],
+  "client": [
+    "client.ItemRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
