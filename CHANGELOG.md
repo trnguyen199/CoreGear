@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **MIT `LICENSE` file** at repository root.
+- **Advancement Tree** (`coregear:root`, `smart_tools`, `signature_weapons`, `filtered_magnet`, `socket_master`).
+- **7 New Upgrade Cores**:
+  - **Armor Cores**: `vitality_core` (+Max Health), `agility_core` (+Movement Speed), `steadfast_core` (+Knockback Resistance), `feather_core` (+Safe Fall Distance & reduced fall damage).
+  - **Weapon/Tool & Universal Cores**: `frost_core` (Slowness II + snowflake particles), `wisdom_core` (bonus XP on kill), `solar_core` (gradual daylight durability repair).
+- **Core Extractor & Extraction Recipe**: Removes socketed Upgrade Cores and `socket_*` modifiers in a Crafting Table.
+- **Structure Chest Loot Injection**: Adds `socket_smithing_template` and Upgrade Cores to Mineshaft, Simple Dungeon, Bastion Treasure, Ancient City, and Trial Chambers reward chests.
+- **QoL Improvements**:
+  - Client-side **3x3 wireframe block outline preview** when holding a Smart Hammer (hidden while sneaking).
+  - **Paxel right-click actions**: strips logs / scrapes copper and creates dirt paths.
+  - **1.21.1 Enchantment Tags** (`mining`, `mining_loot`, `weapon`, `sharp_weapon`, `durability`).
+
 ## [1.0.0] - 2026-12-07
 
 ### Added

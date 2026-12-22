@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "coregear:socket_smithing_template"
+    },
+    "title": {
+      "translate": "advancement.coregear.root.title"
+    },
+    "description": {
+      "translate": "advancement.coregear.root.description"
+    },
+    "background": "minecraft:textures/block/copper_block.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_template": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:copper_ingot",
+              "minecraft:emerald",
+              "minecraft:amethyst_shard",
+              "coregear:socket_smithing_template"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

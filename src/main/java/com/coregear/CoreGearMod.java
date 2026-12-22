@@ -4,6 +4,7 @@ import com.coregear.component.CoreGearComponents;
 import com.coregear.config.CoreGearConfig;
 import com.coregear.effect.CoreGearEffects;
 import com.coregear.item.SmartHammerItem;
+import com.coregear.loot.CoreGearLootTables;
 import com.coregear.network.ModNetworking;
 import com.coregear.registry.ModArmorMaterials;
 import com.coregear.registry.ModItems;
@@ -34,6 +35,7 @@ public class CoreGearMod implements ModInitializer {
         ModNetworking.init();
         SmartHammerItem.registerEvents();
         CoreGearEffects.init();
+        CoreGearLootTables.init();
         LOGGER.info("CoreGear initialized successfully!");
     }
 }

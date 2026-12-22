@@ -1,0 +1,27 @@
+{
+  "parent": "coregear:root",
+  "display": {
+    "icon": {
+      "id": "coregear:power_core"
+    },
+    "title": {
+      "translate": "advancement.coregear.socket_master.title"
+    },
+    "description": {
+      "translate": "advancement.coregear.socket_master.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "has_core": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#coregear:upgrade_cores"
+          }
+        ]
+      }
+    }
+  }
+}

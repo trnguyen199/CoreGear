@@ -9,6 +9,18 @@
     "coregear:amethyst_paxel",
     "coregear:copper_hammer",
     "coregear:emerald_hammer",
-    "coregear:amethyst_hammer"
+    "coregear:amethyst_hammer",
+    "coregear:copper_helmet",
+    "coregear:copper_chestplate",
+    "coregear:copper_leggings",
+    "coregear:copper_boots",
+    "coregear:emerald_helmet",
+    "coregear:emerald_chestplate",
+    "coregear:emerald_leggings",
+    "coregear:emerald_boots",
+    "coregear:amethyst_helmet",
+    "coregear:amethyst_chestplate",
+    "coregear:amethyst_leggings",
+    "coregear:amethyst_boots"
   ]
 }

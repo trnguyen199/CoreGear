@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "key": {
+    "A": { "item": "minecraft:redstone" },
+    "B": { "item": "minecraft:glistering_melon_slice" }
+  },
+  "result": {
+    "id": "coregear:vitality_core",
+    "count": 1
+  }
+}

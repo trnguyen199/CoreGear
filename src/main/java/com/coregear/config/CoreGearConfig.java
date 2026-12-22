@@ -76,6 +76,11 @@ public class CoreGearConfig {
     public double powerCoreBonus = 2.0;
     public double reachCoreBonus = 0.75;
     public float vampiricCoreKillHeal = 2.0f;
+    public double vitalityCoreHealthBonus = 2.0;
+    public double agilityCoreSpeedBonus = 0.08;
+    public double steadfastCoreKnockbackResist = 0.15;
+    public double featherCoreSafeFallBonus = 2.0;
+    public int wisdomCoreBonusXp = 3;
 
     public static CoreGearConfig get() {
         return instance;

@@ -5,6 +5,13 @@
     "coregear:power_core",
     "coregear:vampiric_core",
     "coregear:smelting_core",
-    "coregear:reach_core"
+    "coregear:reach_core",
+    "coregear:frost_core",
+    "coregear:wisdom_core",
+    "coregear:solar_core",
+    "coregear:vitality_core",
+    "coregear:agility_core",
+    "coregear:steadfast_core",
+    "coregear:feather_core"
   ]
 }

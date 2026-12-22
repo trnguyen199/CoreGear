@@ -161,6 +161,26 @@ public final class ModItems {
             new UpgradeCoreItem("smelting", Formatting.GOLD, new Item.Settings().rarity(Rarity.RARE)));
     public static final Item REACH_CORE = register("reach_core",
             new UpgradeCoreItem("reach", Formatting.LIGHT_PURPLE, new Item.Settings().rarity(Rarity.UNCOMMON)));
+    public static final Item FROST_CORE = register("frost_core",
+            new UpgradeCoreItem("frost", Formatting.BLUE, new Item.Settings().rarity(Rarity.UNCOMMON)));
+    public static final Item WISDOM_CORE = register("wisdom_core",
+            new UpgradeCoreItem("wisdom", Formatting.GREEN, new Item.Settings().rarity(Rarity.UNCOMMON)));
+    public static final Item SOLAR_CORE = register("solar_core",
+            new UpgradeCoreItem("solar", Formatting.YELLOW, new Item.Settings().rarity(Rarity.RARE)));
+
+    // Armor Upgrade Cores
+    public static final Item VITALITY_CORE = register("vitality_core",
+            new UpgradeCoreItem("vitality", Formatting.GREEN, new Item.Settings().rarity(Rarity.UNCOMMON)));
+    public static final Item AGILITY_CORE = register("agility_core",
+            new UpgradeCoreItem("agility", Formatting.AQUA, new Item.Settings().rarity(Rarity.UNCOMMON)));
+    public static final Item STEADFAST_CORE = register("steadfast_core",
+            new UpgradeCoreItem("steadfast", Formatting.GRAY, new Item.Settings().rarity(Rarity.UNCOMMON)));
+    public static final Item FEATHER_CORE = register("feather_core",
+            new UpgradeCoreItem("feather", Formatting.WHITE, new Item.Settings().rarity(Rarity.UNCOMMON)));
+
+    // Core Extractor (removes socketed cores in Crafting Table)
+    public static final Item CORE_EXTRACTOR = register("core_extractor",
+            new Item(new Item.Settings().maxCount(16).rarity(Rarity.UNCOMMON)));
 
     public static final ItemGroup COREGEAR_GROUP = Registry.register(
             Registries.ITEM_GROUP,
@@ -203,6 +223,14 @@ public final class ModItems {
                         entries.add(VAMPIRIC_CORE);
                         entries.add(SMELTING_CORE);
                         entries.add(REACH_CORE);
+                        entries.add(FROST_CORE);
+                        entries.add(WISDOM_CORE);
+                        entries.add(SOLAR_CORE);
+                        entries.add(VITALITY_CORE);
+                        entries.add(AGILITY_CORE);
+                        entries.add(STEADFAST_CORE);
+                        entries.add(FEATHER_CORE);
+                        entries.add(CORE_EXTRACTOR);
                     })
                     .build()
     );
@@ -249,6 +277,14 @@ public final class ModItems {
             entries.add(VAMPIRIC_CORE);
             entries.add(SMELTING_CORE);
             entries.add(REACH_CORE);
+            entries.add(FROST_CORE);
+            entries.add(WISDOM_CORE);
+            entries.add(SOLAR_CORE);
+            entries.add(VITALITY_CORE);
+            entries.add(AGILITY_CORE);
+            entries.add(STEADFAST_CORE);
+            entries.add(FEATHER_CORE);
+            entries.add(CORE_EXTRACTOR);
         });
     }
 }

@@ -1,0 +1,31 @@
+{
+  "parent": "coregear:root",
+  "display": {
+    "icon": {
+      "id": "coregear:flame_sword"
+    },
+    "title": {
+      "translate": "advancement.coregear.signature_weapons.title"
+    },
+    "description": {
+      "translate": "advancement.coregear.signature_weapons.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_weapon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "coregear:flame_sword",
+              "coregear:gravity_hammer",
+              "coregear:amethyst_scythe"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

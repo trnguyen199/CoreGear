@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "key": {
+    "A": { "item": "minecraft:emerald" },
+    "B": { "item": "minecraft:lapis_lazuli" }
+  },
+  "result": {
+    "id": "coregear:wisdom_core",
+    "count": 1
+  }
+}

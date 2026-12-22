@@ -150,7 +150,7 @@ public class SmartHammerItem extends MiningToolItem {
         }
     }
 
-    private static List<BlockPos> get3x3PlanePositions(BlockPos center, Direction face) {
+    public static List<BlockPos> get3x3PlanePositions(BlockPos center, Direction face) {
         List<BlockPos> positions = new ArrayList<>(8);
         Direction.Axis axis = face.getAxis();
         for (int a = -1; a <= 1; a++) {

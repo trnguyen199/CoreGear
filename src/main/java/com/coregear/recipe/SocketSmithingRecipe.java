@@ -13,6 +13,7 @@ import net.minecraft.component.type.AttributeModifierSlot;
 import net.minecraft.component.type.AttributeModifiersComponent;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.item.ArmorItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
@@ -48,10 +49,18 @@ public class SocketSmithingRecipe implements SmithingRecipe {
             return false;
         }
         // Auto-smelt core doesn't stack beyond 1 since smelting is binary
-        if (input.addition().getItem() instanceof UpgradeCoreItem core
-                && "smelting".equals(core.getCoreId())
-                && data.hasCore("smelting")) {
-            return false;
+        if (input.addition().getItem() instanceof UpgradeCoreItem core) {
+            String coreId = core.getCoreId();
+            if ("smelting".equals(coreId) && data.hasCore("smelting")) {
+                return false;
+            }
+            boolean isArmor = input.base().getItem() instanceof ArmorItem;
+            boolean isArmorCore = "vitality".equals(coreId) || "agility".equals(coreId)
+                    || "steadfast".equals(coreId) || "feather".equals(coreId);
+            boolean isUniversal = "solar".equals(coreId);
+            if (!isUniversal && isArmor != isArmorCore) {
+                return false;
+            }
         }
         return true;
     }
@@ -113,8 +122,70 @@ public class SocketSmithingRecipe implements SmithingRecipe {
                         AttributeModifierSlot.MAINHAND
                 );
             }
+            case "vitality" -> {
+                if (result.getItem() instanceof ArmorItem armor) {
+                    modifiers = modifiers.with(
+                            EntityAttributes.GENERIC_MAX_HEALTH,
+                            new EntityAttributeModifier(
+                                    CoreGearMod.id("socket_" + slotIndex + "_vitality"),
+                                    cfg.vitalityCoreHealthBonus,
+                                    EntityAttributeModifier.Operation.ADD_VALUE
+                            ),
+                            AttributeModifierSlot.forEquipmentSlot(armor.getSlotType())
+                    );
+                }
+            }
+            case "agility" -> {
+                if (result.getItem() instanceof ArmorItem armor) {
+                    modifiers = modifiers.with(
+                            EntityAttributes.GENERIC_MOVEMENT_SPEED,
+                            new EntityAttributeModifier(
+                                    CoreGearMod.id("socket_" + slotIndex + "_agility"),
+                                    cfg.agilityCoreSpeedBonus,
+                                    EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                            ),
+                            AttributeModifierSlot.forEquipmentSlot(armor.getSlotType())
+                    );
+                }
+            }
+            case "steadfast" -> {
+                if (result.getItem() instanceof ArmorItem armor) {
+                    modifiers = modifiers.with(
+                            EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE,
+                            new EntityAttributeModifier(
+                                    CoreGearMod.id("socket_" + slotIndex + "_steadfast"),
+                                    cfg.steadfastCoreKnockbackResist,
+                                    EntityAttributeModifier.Operation.ADD_VALUE
+                            ),
+                            AttributeModifierSlot.forEquipmentSlot(armor.getSlotType())
+                    );
+                }
+            }
+            case "feather" -> {
+                if (result.getItem() instanceof ArmorItem armor) {
+                    AttributeModifierSlot slot = AttributeModifierSlot.forEquipmentSlot(armor.getSlotType());
+                    modifiers = modifiers.with(
+                            EntityAttributes.GENERIC_SAFE_FALL_DISTANCE,
+                            new EntityAttributeModifier(
+                                    CoreGearMod.id("socket_" + slotIndex + "_feather_safe_fall"),
+                                    cfg.featherCoreSafeFallBonus,
+                                    EntityAttributeModifier.Operation.ADD_VALUE
+                            ),
+                            slot
+                    );
+                    modifiers = modifiers.with(
+                            EntityAttributes.GENERIC_FALL_DAMAGE_MULTIPLIER,
+                            new EntityAttributeModifier(
+                                    CoreGearMod.id("socket_" + slotIndex + "_feather_fall_mult"),
+                                    -0.15,
+                                    EntityAttributeModifier.Operation.ADD_VALUE
+                            ),
+                            slot
+                    );
+                }
+            }
             default -> {
-                // vampiric and smelting are handled dynamically in CoreGearEffects
+                // vampiric, smelting, frost, wisdom, and solar are handled dynamically in CoreGearEffects
             }
         }
 

@@ -3,17 +3,29 @@ package com.coregear;
 import com.coregear.component.CoreGearComponents;
 import com.coregear.component.SocketData;
 import com.coregear.config.CoreGearConfig;
+import com.coregear.item.SmartHammerItem;
 import com.coregear.network.ModNetworking;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+import net.minecraft.block.BlockState;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.render.WorldRenderer;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.item.ItemStack;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.hit.HitResult;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
 import org.lwjgl.glfw.GLFW;
 
 /**
@@ -62,6 +74,42 @@ public class CoreGearClient implements ClientModInitializer {
             }
         });
 
+        WorldRenderEvents.BLOCK_OUTLINE.register((worldRenderContext, blockOutlineContext) -> {
+            MinecraftClient client = MinecraftClient.getInstance();
+            if (client.player == null || client.world == null || client.player.isSneaking()
+                    || !CoreGearConfig.get().enableSmartHammer3x3) {
+                return true;
+            }
+            ItemStack mainHand = client.player.getMainHandStack();
+            if (!(mainHand.getItem() instanceof SmartHammerItem)) {
+                return true;
+            }
+            if (!(client.crosshairTarget instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) {
+                return true;
+            }
+            BlockPos center = hit.getBlockPos();
+            BlockState centerState = client.world.getBlockState(center);
+            if (!mainHand.isSuitableFor(centerState)) {
+                return true;
+            }
+            Vec3d camPos = worldRenderContext.camera().getPos();
+            VertexConsumer lines = worldRenderContext.consumers().getBuffer(RenderLayer.getLines());
+            for (BlockPos pos : SmartHammerItem.get3x3PlanePositions(center, hit.getSide())) {
+                BlockState state = client.world.getBlockState(pos);
+                if (state.isAir() || !mainHand.isSuitableFor(state)) {
+                    continue;
+                }
+                WorldRenderer.drawBox(
+                        worldRenderContext.matrixStack(),
+                        lines,
+                        pos.getX() - camPos.x, pos.getY() - camPos.y, pos.getZ() - camPos.z,
+                        pos.getX() + 1.0 - camPos.x, pos.getY() + 1.0 - camPos.y, pos.getZ() + 1.0 - camPos.z,
+                        0.2f, 0.85f, 1.0f, 0.55f
+                );
+            }
+            return true;
+        });
+
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
             SocketData data = stack.get(CoreGearComponents.SOCKET_DATA);
             if (data == null || data.cores().isEmpty()) {
@@ -77,6 +125,13 @@ public class CoreGearClient implements ClientModInitializer {
                     case "vampiric" -> Formatting.DARK_RED;
                     case "smelting" -> Formatting.GOLD;
                     case "reach" -> Formatting.LIGHT_PURPLE;
+                    case "frost" -> Formatting.BLUE;
+                    case "wisdom" -> Formatting.GREEN;
+                    case "solar" -> Formatting.YELLOW;
+                    case "vitality" -> Formatting.GREEN;
+                    case "agility" -> Formatting.AQUA;
+                    case "steadfast" -> Formatting.GRAY;
+                    case "feather" -> Formatting.WHITE;
                     default -> Formatting.WHITE;
                 };
                 MutableText line = Text.literal("  • ")

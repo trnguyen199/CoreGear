@@ -1,0 +1,27 @@
+{
+  "parent": "coregear:smart_tools",
+  "display": {
+    "icon": {
+      "id": "coregear:filtered_magnet"
+    },
+    "title": {
+      "translate": "advancement.coregear.filtered_magnet.title"
+    },
+    "description": {
+      "translate": "advancement.coregear.filtered_magnet.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_magnet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "coregear:filtered_magnet"
+          }
+        ]
+      }
+    }
+  }
+}

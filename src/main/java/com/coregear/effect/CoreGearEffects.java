@@ -113,6 +113,28 @@ public final class CoreGearEffects {
             }
 
             tickFlameSwordLight(world, player, cfg, time);
+            tickSolarCores(world, player, time);
+        }
+    }
+
+    private static void tickSolarCores(ServerWorld world, ServerPlayerEntity player, long time) {
+        if (time % 80 != 0 || !world.isDay() || !world.isSkyVisible(player.getBlockPos())) {
+            return;
+        }
+        repairIfSolar(player.getMainHandStack());
+        repairIfSolar(player.getOffHandStack());
+        for (ItemStack armor : player.getArmorItems()) {
+            repairIfSolar(armor);
+        }
+    }
+
+    private static void repairIfSolar(ItemStack stack) {
+        if (stack.isEmpty() || !stack.isDamaged()) {
+            return;
+        }
+        int solarCount = stack.getOrDefault(CoreGearComponents.SOCKET_DATA, SocketData.EMPTY).count("solar");
+        if (solarCount > 0) {
+            stack.setDamage(Math.max(0, stack.getDamage() - solarCount));
         }
     }
 
@@ -332,6 +354,19 @@ public final class CoreGearEffects {
                 );
             }
         }
+        if (source.getAttacker() instanceof PlayerEntity attacker) {
+            int frostCount = attacker.getMainHandStack()
+                    .getOrDefault(CoreGearComponents.SOCKET_DATA, SocketData.EMPTY)
+                    .count("frost");
+            if (frostCount > 0) {
+                entity.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 60 * frostCount, 1));
+                serverWorld.spawnParticles(
+                        ParticleTypes.SNOWFLAKE,
+                        entity.getX(), entity.getBodyY(0.5), entity.getZ(),
+                        8, 0.35, 0.4, 0.35, 0.02
+                );
+            }
+        }
     }
 
     private static void onAfterDeath(LivingEntity entity, DamageSource source) {
@@ -378,6 +413,12 @@ public final class CoreGearEffects {
                     player.getX(), player.getBodyY(0.8), player.getZ(),
                     3 + vampCount, 0.3, 0.3, 0.3, 0.02
             );
+        }
+
+        // Wisdom Core bonus XP on kill
+        int wisdomCount = sockets.count("wisdom");
+        if (wisdomCount > 0 && cfg.wisdomCoreBonusXp > 0) {
+            ExperienceOrbEntity.spawn(serverWorld, entity.getPos(), cfg.wisdomCoreBonusXp * wisdomCount);
         }
     }
 

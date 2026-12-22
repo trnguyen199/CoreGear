@@ -14,6 +14,10 @@
     "coregear:amethyst_paxel",
     "coregear:copper_hammer",
     "coregear:emerald_hammer",
-    "coregear:amethyst_hammer"
+    "coregear:amethyst_hammer",
+    "#minecraft:head_armor",
+    "#minecraft:chest_armor",
+    "#minecraft:leg_armor",
+    "#minecraft:foot_armor"
   ]
 }
